@@ -4155,7 +4155,6 @@ const DISCORD = {
       "initials": "CS2",
       "icon": "assets/icons/cs.svg",
       "joined": "Přidán září 2025",
-      "systemChannel": "obecné",
       "activeChannel": "obecné",
       "channels": [
         {
@@ -4268,7 +4267,6 @@ const DISCORD = {
       "initials": "HALO",
       "icon": "assets/icons/halo.svg",
       "joined": "Přidán říjen 2025",
-      "systemChannel": "obecné",
       "activeChannel": "obecné",
       "channels": [
         {
@@ -4325,8 +4323,8 @@ const DISCORD = {
       "name": "Grind Mindset CZ",
       "initials": "GM",
       "color": "#faa61a",
-      "joined": "Přidán únor 2026",
-      "systemChannel": "denní-cíle",
+      "joined": "Přidán 28. února 2026",
+      "joinedTime": "01:37",
       "activeChannel": "denní-cíle",
       "channels": [
         {
@@ -4411,7 +4409,6 @@ const DISCORD = {
       "initials": "LMX",
       "color": "#9256d9",
       "joined": "Přidán 5. března 2026",
-      "systemChannel": "představení-noví",
       "activeChannel": "foto-rating",
       "channels": [
         {
@@ -4971,9 +4968,9 @@ function renderServerChannel() {
   // path as a text channel, just with a 🔊 header icon instead of #.
   const isVoiceChannel = channel.type === 'voice';
   discordMainHeader.innerHTML = `${mBackBtn('discord')}<span class="discord-hash">${isVoiceChannel ? '🔊' : '#'}</span><span>${channel.name}</span><span class="discord-topic">${channel.topic}</span>`;
-  // Like real Discord, the server's welcome channel opens with a system message about when Lukas joined.
-  const joinNotice = channel.name === server.systemChannel && server.joined
-    ? `<div class="discord-system-msg"><span class="discord-system-icon">→</span><span><strong>hidd3nfram3</strong> se připojil(a) k serveru. Vítej!</span><span class="discord-msg-time">${server.joined.replace(/^Přidán\s*/, '')}</span></div>`
+  // Every channel opens with a system message saying when Lukas joined the server.
+  const joinNotice = server.joined
+    ? `<div class="discord-system-msg"><span class="discord-system-icon">→</span><span><strong>hidd3nfram3</strong> se připojil(a) k serveru. Vítej!</span><span class="discord-msg-time">${server.joined.replace(/^Přidán\s*/, '')}${server.joinedTime ? ' ' + server.joinedTime : ''}</span></div>`
     : '';
   discordMessages.innerHTML = joinNotice + renderMessageBlocks(channel.messages || []);
   discordMessages.scrollTop = discordMessages.scrollHeight;
