@@ -4154,7 +4154,8 @@ const DISCORD = {
       "name": "CS2 CZ/SK Community",
       "initials": "CS2",
       "icon": "assets/icons/cs.svg",
-      "joined": "Přidán září 2025",
+      "joined": "Přidán 12. září 2025",
+      "joinedTime": "21:48",
       "activeChannel": "obecné",
       "channels": [
         {
@@ -4266,7 +4267,8 @@ const DISCORD = {
       "name": "Halo Infinite Central EU",
       "initials": "HALO",
       "icon": "assets/icons/halo.svg",
-      "joined": "Přidán říjen 2025",
+      "joined": "Přidán 18. října 2025",
+      "joinedTime": "22:15",
       "activeChannel": "obecné",
       "channels": [
         {
@@ -4409,6 +4411,7 @@ const DISCORD = {
       "initials": "LMX",
       "color": "#9256d9",
       "joined": "Přidán 5. března 2026",
+      "joinedTime": "23:52",
       "activeChannel": "foto-rating",
       "channels": [
         {
