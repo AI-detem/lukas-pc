@@ -2045,6 +2045,20 @@ function renderConversation() {
   messages.scrollTop = 0;
 }
 
+// Photo sent in a ChatGPT message: click to see it full size, click again (or Esc) to close.
+document.addEventListener('click', e => {
+  const photo = e.target.closest('.chatgpt-msg-photo');
+  if (!photo) return;
+  const overlay = document.createElement('div');
+  overlay.className = 'chatgpt-photo-lightbox';
+  overlay.innerHTML = `<img src="${photo.src}" alt="" /><button type="button" class="chatgpt-photo-lightbox-close" aria-label="Zavřít">✕</button>`;
+  const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = ev => { if (ev.key === 'Escape') close(); };
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(overlay);
+});
+
 function renderActivePage() {
   const tab = TABS.find(t => t.id === activeTabId);
   if (!tab) return;

@@ -872,7 +872,32 @@ body {
   padding: 10px 16px;
   border-radius: 18px;
 }
-.chatgpt-msg-photo { display: block; max-width: 220px; max-height: 320px; width: auto; height: auto; border-radius: 12px; margin: 0 0 8px auto; }
+.chatgpt-msg-photo { display: block; max-width: 220px; max-height: 320px; width: auto; height: auto; border-radius: 12px; margin: 0 0 8px auto; cursor: zoom-in; }
+.chatgpt-photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(0,0,0,0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.chatgpt-photo-lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.chatgpt-photo-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
 .chatgpt-msg-bubble p { margin: 0 0 10px; }
 .chatgpt-msg-bubble p:last-child { margin-bottom: 0; }
 .chatgpt-msg-bubble ul { margin: 6px 0 10px; padding-left: 20px; }
