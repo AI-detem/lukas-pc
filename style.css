@@ -1467,6 +1467,18 @@ body {
 .discord-empty-state { padding: 24px; text-align: center; color: #949ba4; font-size: 13px; }
 .discord-date-divider span { font-size: 11px; font-weight: 600; color: #949ba4; }
 
+.discord-system-msg {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 16px 16px 4px;
+  padding: 2px 0;
+  font-size: 14px;
+  color: #b5bac1;
+}
+.discord-system-msg strong { color: #f2f3f5; font-weight: 600; }
+.discord-system-icon { color: #23a559; font-size: 16px; font-weight: 700; width: 40px; text-align: center; flex-shrink: 0; }
+
 .discord-msg {
   display: flex;
   gap: 16px;
